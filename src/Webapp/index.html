@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>LMS</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-page="books">
+                    <i class="fas fa-book"></i>
+                    <span>Books</span>
+                </li>
+                <li data-page="authors">
+                    <i class="fas fa-user-edit"></i>
+                    <span>Authors</span>
+                </li>
+                <li data-page="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Categories</span>
+                </li>
+                <li data-page="publishers">
+                    <i class="fas fa-building"></i>
+                    <span>Publishers</span>
+                </li>
+                <li data-page="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header>
+                <div class="header-content">
+                    <h1 id="page-title">Dashboard</h1>
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="page active">
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <h3>Total Books</h3>
+                            <p id="total-books">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-edit"></i>
+                            <h3>Total Authors</h3>
+                            <p id="total-authors">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Total Users</h3>
+                            <p id="total-users">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Section -->
+                <div id="books" class="page">
+                    <div class="action-bar">
+                        <button class="btn primary" onclick="showAddBookModal()">
+                            <i class="fas fa-plus"></i> Add Book
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="books-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Authors</th>
+                                    <th>Categories</th>
+                                    <th>Publishers</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Authors Section -->
+                <div id="authors" class="page">
+                    <div class="action-bar">
+                        <button class="btn primary" onclick="showAddAuthorModal()">
+                            <i class="fas fa-plus"></i> Add Author
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="authors-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Categories Section -->
+                <div id="categories" class="page">
+                    <div class="action-bar">
+                        <button class="btn primary" onclick="showAddCategoryModal()">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="categories-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Publishers Section -->
+                <div id="publishers" class="page">
+                    <div class="action-bar">
+                        <button class="btn primary" onclick="showAddPublisherModal()">
+                            <i class="fas fa-plus"></i> Add Publisher
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="publishers-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div id="users" class="page">
+                    <div class="action-bar">
+                        <button class="btn primary" onclick="showAddUserModal()">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Borrowed Books</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Template -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Add New Item</h2>
+            <form id="modal-form">
+                <!-- Form content will be dynamically inserted here -->
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
